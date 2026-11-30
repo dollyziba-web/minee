@@ -10,6 +10,7 @@ import { WhatsAppFloatingBadge } from './components/WhatsAppFloatingBadge';
 import { ScrollHoverCircle } from './components/ScrollHoverCircle';
 import { LuxuryCursor } from './components/LuxuryCursor';
 import { ScrollToTop } from './components/ScrollToTop';
+import { PWAInstallPrompt } from './components/PWAInstallPrompt';
 
 // Public Pages
 import { Home } from './pages/Home';
@@ -137,11 +138,15 @@ export const App: React.FC = () => {
         <>
           <WhatsAppFloatingBadge />
           <ScrollHoverCircle />
+          <PWAInstallPrompt />
         </>
       )}
 
       {/* 6. Interactive Luxury Hover Circle Cursor */}
       <LuxuryCursor />
+
+      {/* 7. Install Mobile App (PWA) Prompt */}
+      {!isAdminRoute && <PWAInstallPrompt />}
     </div>
   );
 };

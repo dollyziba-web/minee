@@ -2,12 +2,26 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90' font-family='serif' fill='%2364151D'>Z</text></svg>" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
     <title>ZINAT LUXE — Luxury Women's Fashion Boutique</title>
     <meta name="description" content="Discover high-end feminine luxury fashion, couture gowns, designer two-piece outfits, luxury handbags, heels and statement accessories from ZINAT LUXE Nigeria." />
     <meta name="keywords" content="Zinat Luxe, luxury fashion Nigeria, couture dresses, women designer clothing, luxury handbags Lagos, high heels, two-piece outfits" />
     
+    <!-- PWA Web App Manifest & App Icons -->
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32x32.png" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="mask-icon" href="/icons/icon-maskable-512x512.png" color="#7B1528" />
+
+    <!-- Theme & Native App Styling -->
+    <meta name="theme-color" content="#7B1528" />
+    <meta name="msapplication-TileColor" content="#7B1528" />
+    <meta name="msapplication-navbutton-color" content="#7B1528" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Zinat Luxe" />
+
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,5 +30,20 @@
   <body class="bg-luxe-ivory text-luxe-black font-sans selection:bg-luxe-burgundy selection:text-luxe-ivory antialiased">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
+    <script>
+      // Register Progressive Web App Service Worker
+      if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/sw.js').then(
+            (reg) => {
+              console.log('[Zinat Luxe PWA] Service Worker registered with scope:', reg.scope);
+            },
+            (err) => {
+              console.warn('[Zinat Luxe PWA] Service Worker registration failed:', err);
+            }
+          );
+        });
+      }
+    </script>
   </body>
 </html>
